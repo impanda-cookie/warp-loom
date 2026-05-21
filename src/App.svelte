@@ -1,6 +1,7 @@
 <script lang="ts">
   import { route } from './lib/route-store.svelte';
   import GalleryView from './components/GalleryView.svelte';
+  import EditorView from './components/EditorView.svelte';
 </script>
 
 <main class="min-h-screen bg-gray-50">
@@ -13,11 +14,7 @@
     {#if route.view === 'gallery'}
       <GalleryView />
     {:else}
-      <!-- T13 will fill this with <EditorView /> -->
-      <div data-view="editor" class="p-4 border rounded bg-white">
-        <h2 class="text-lg">Editor placeholder (T13)</h2>
-        <p class="text-gray-700">Theme ID: {route.themeId ?? 'none'}</p>
-      </div>
+      <EditorView />
     {/if}
   </div>
 </main>
