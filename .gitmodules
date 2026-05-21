@@ -1,0 +1,3 @@
+[submodule "vendor/warpdotdev-themes"]
+	path = vendor/warpdotdev-themes
+	url = https://github.com/warpdotdev/themes

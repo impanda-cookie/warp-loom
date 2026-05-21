@@ -5,7 +5,8 @@ dist-ssr
 *.log
 .env*.local
 src/lib/fixtures/official-themes.generated.ts
-vendor/
+vendor/*
+!vendor/warpdotdev-themes
 
 # Editor directories and files
 .vscode/*
