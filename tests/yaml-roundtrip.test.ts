@@ -42,9 +42,34 @@ describe('parseWarpYAML', () => {
     expect(theme.terminal_colors.bright.red).toBe('#FF4352');
   });
 
-  it('parses sage-ink-light.yaml from ~/.warp/themes', () => {
-    const path = join(homedir(), '.warp/themes/sage-ink-light.yaml');
-    const text = readFileSync(path, 'utf8');
+  it('parses inline Sage & Ink light YAML and matches fixture', () => {
+    // Inline to avoid depending on user-local ~/.warp/themes/ (CI doesn't have it)
+    const text = `name: Sage & Ink
+background: "${SAGE_AND_INK_LIGHT.background}"
+foreground: "${SAGE_AND_INK_LIGHT.foreground}"
+accent: "${SAGE_AND_INK_LIGHT.accent}"
+cursor: "${SAGE_AND_INK_LIGHT.cursor}"
+details: ${SAGE_AND_INK_LIGHT.details}
+terminal_colors:
+  normal:
+    black: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.black}"
+    red: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.red}"
+    green: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.green}"
+    yellow: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.yellow}"
+    blue: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.blue}"
+    magenta: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.magenta}"
+    cyan: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.cyan}"
+    white: "${SAGE_AND_INK_LIGHT.terminal_colors.normal.white}"
+  bright:
+    black: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.black}"
+    red: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.red}"
+    green: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.green}"
+    yellow: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.yellow}"
+    blue: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.blue}"
+    magenta: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.magenta}"
+    cyan: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.cyan}"
+    white: "${SAGE_AND_INK_LIGHT.terminal_colors.bright.white}"
+`;
     const theme = parseWarpYAML(text);
     expect(theme.background).toBe(SAGE_AND_INK_LIGHT.background);
     expect(theme.foreground).toBe(SAGE_AND_INK_LIGHT.foreground);
