@@ -4,8 +4,8 @@
 
   let { theme }: { theme: OfficialTheme } = $props();
 
-  const lines = renderScenario(theme, 'shell');
-  const report = theme._precomputedReport;
+  const lines = $derived(renderScenario(theme, 'shell'));
+  const report = $derived(theme._precomputedReport);
 
   function badgeClass(verdict: string): string {
     return verdict === 'AAA' ? 'bg-green-200 text-green-900' :

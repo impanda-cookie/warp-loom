@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { wcagReport } from '../lib/store.svelte';
+  import { getWcagReport } from '../lib/store.svelte';
   import type { ContrastCheck } from '../lib/types';
+
+  const wcagReport = $derived(getWcagReport());
 
   function badgeClass(c: ContrastCheck): string {
     if (c.verdict === 'AAA') return 'bg-green-100 text-green-800';

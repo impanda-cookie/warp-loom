@@ -1,4 +1,4 @@
-import type { Theme } from './types';
+import type { Theme, WcagReport } from './types';
 import { SAGE_AND_INK_LIGHT } from './fixtures/sage-and-ink-light';
 import { SAGE_AND_INK_DARK } from './fixtures/sage-and-ink-dark';
 import { validateTheme } from './palette';
@@ -10,7 +10,8 @@ export const themeStore = $state({
   darkAutoSync: true,
 });
 
-// Derived WCAG report for the currently-edited theme
-export const wcagReport = $derived(
-  validateTheme(themeStore[themeStore.editing])
-);
+// Svelte 5 disallows exporting $derived directly from a module.
+// Consumers do: const report = $derived(getWcagReport())
+export function getWcagReport(): WcagReport {
+  return validateTheme(themeStore[themeStore.editing]);
+}
