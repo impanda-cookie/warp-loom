@@ -69,7 +69,7 @@
         <p class="text-xs text-gray-600">WCAG-first Warp theme generator</p>
       </div>
       <a
-        href="https://github.com/impanda-cookie/warp-loom"
+        href="https://github.com/MyAgentHubs/warp-loom"
         target="_blank"
         rel="noopener"
         class="text-sm text-gray-600 hover:text-gray-900"

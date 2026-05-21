@@ -2,7 +2,7 @@
 
 > WCAG-first Warp terminal theme generator. Weave readable themes with confidence.
 
-**[Live demo →](https://impanda-cookie.github.io/warp-loom/)**
+**[Live demo →](https://myagenthubs.github.io/warp-loom/)**
 
 ## Why
 
