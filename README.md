@@ -4,6 +4,16 @@
 
 **[Live demo →](https://myagenthubs.github.io/warp-loom/)**
 
+## Screenshots
+
+### Gallery — browse 123 official Warp themes with WCAG status at a glance
+
+![Gallery view: 123 official Warp themes as cards, each showing a mini terminal preview and WCAG verdict badges (FAIL / AA / AAA). Filter buttons across the top let you narrow to AAA only, AA only, or themes with FAIL.](docs/screenshots/gallery.png)
+
+### Editor — diagnose, auto-fix, preview, download
+
+![Editor view: left panel has manual color pickers (background / foreground / accent / cursor) and image/YAML import; right panel previews the active theme as a mock terminal, with a yellow banner flagging that some pairs don't pass WCAG and Auto-fix to AA / AAA buttons.](docs/screenshots/editor.png)
+
 ## Why
 
 Warp's built-in image-to-theme and many popular themes (Solarized Light, Tokyo Night, etc.) ship colors that fall below WCAG AA contrast for dim secondary text. Claude Code's file preview, line numbers, and other ANSI bright_black output become hard to read.
